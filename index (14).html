@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адвокатский кабинет — Шаблоны и документы</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(135, 206, 250, 0.25);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-align: center;
+      color: #e0f2fe;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #93c5fd;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      margin-bottom: 14px;
+      margin-top: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .glass-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(37, 99, 235, 0.25));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .glass-btn:hover {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.45), rgba(37, 99, 235, 0.45));
+      border-color: #7dd3fc;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .glass-btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #f0f9ff;
+    }
+
+    .btn-desc {
+      font-size: 12px;
+      color: #bae6fd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Юридический портал</h1>
+    <p class="subtitle">Формирование процессуальных документов для Microsoft Word и быстрый доступ к ведомствам</p>
+
+    <div class="section-title">Шаблоны документов (.doc для Word)</div>
+    <div class="grid">
+      <button class="glass-btn" onclick="openInWord('isk')">
+        <span class="btn-title">📄 Исковое заявление</span>
+        <span class="btn-desc">Открыть шаблон иска в Microsoft Word</span>
+      </button>
+
+      <button class="glass-btn" onclick="openInWord('hodataystvo')">
+        <span class="btn-title">📑 Ходатайство в суд</span>
+        <span class="btn-desc">Открыть бланк ходатайства в Word</span>
+      </button>
+    </div>
+
+    <div class="section-title">Официальные ресурсы</div>
+    <div class="grid">
+      <a class="glass-btn" href="https://apkk.ru/" target="_blank" rel="noopener noreferrer">
+        <span class="btn-title">🏛️ Адвокатская палата Краснодарского края</span>
+        <span class="btn-desc">Официальный сайт АПКК (apkk.ru)</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function openInWord(type) {
+      let content = '';
+      let filename = 'document.doc';
+
+      if (type === 'isk') {
+        filename = 'Iskovoe_zayavlenie.doc';
+        content = `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+          <head><meta charset='utf-8'><title>Исковое заявление</title></head>
+          <body style="font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.5;">
+            <p style="text-align: right; margin-left: 50%;">
+              В суд: [Наименование суда]<br>
+              Истец: [ФИО / Наименование]<br>
+              Адрес: [Адрес регистрации]<br>
+              Ответчик: [ФИО / Наименование]<br>
+              Адрес: [Адрес ответчика]
+            </p>
+            <h3 style="text-align: center; margin-top: 30px;">ИСКОВОЕ ЗАЯВЛЕНИЕ</h3>
+            <p style="text-indent: 1.25cm;">[Изложение обстоятельств дела и правовое обоснование требований...]</p>
+            <p style="text-align: center; font-weight: bold;">ПРОШУ:</p>
+            <p style="text-indent: 1.25cm;">1. [Требование истца].</p>
+            <p style="margin-top: 30px;">Дата: «___» __________ 2026 г. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Подпись: _____________</p>
+          </body></html>
+        `;
+      } else {
+        filename = 'Hodataystvo.doc';
+        content = `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+          <head><meta charset='utf-8'><title>Ходатайство</title></head>
+          <body style="font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.5;">
+            <p style="text-align: right; margin-left: 50%;">
+              В суд: [Наименование суда]<br>
+              Дело № [Номер дела]<br>
+              От: [ФИО заявителя / адвоката]
+            </p>
+            <h3 style="text-align: center; margin-top: 30px;">ХОДАТАЙСТВО</h3>
+            <p style="text-indent: 1.25cm;">В производстве суда находится дело № [Номер]. Прошу суд [суть ходатайства].</p>
+            <p style="margin-top: 30px;">Дата: «___» __________ 2026 г. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Подпись: _____________</p>
+          </body></html>
+        `;
+      }
+
+      const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+</body>
+</html>
